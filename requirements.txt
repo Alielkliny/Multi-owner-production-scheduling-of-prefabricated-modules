@@ -1,0 +1,7 @@
+numba==0.63.1
+numpy==2.3.5
+ortools==9.15.6755
+pandas==2.3.3
+psutil==7.2.1
+scipy==1.15.3
+statsmodels==0.14.6

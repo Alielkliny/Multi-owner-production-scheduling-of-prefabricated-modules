@@ -1,0 +1,13 @@
+{
+ "frozen": "2026-10-31, before any development run of the redesigned variants",
+ "route": "Redesign: build the practice schedule into the search as the disagreement point of the client bargaining game, so the scheduler searches only plans that no client would refuse",
+ "variants": {
+  "A_individual_rationality": "objective = total MW-days + 10 x sum over clients of max(0, client MW-days - client MW-days under practice)",
+  "B_worst_client_cap": "objective = total MW-days + 10 x total MW x max(0, worst-client days per MW - practice worst-client days per MW)"
+ },
+ "unchanged": "search operators, 20,000 evaluation budget, 20% polish share, start order (reproduces the practice schedule exactly)",
+ "development_set": "30 order books from the 23 development campuses, instance seeds 500+p for p = 0..9 at utilization 0.85, 0.90 and 0.95; comparators fifo, grouped_edd, atc, sa, ga, ig and the efficiency-only scheduler; CP-SAT left for the confirmation run",
+ "selection_rule": "A variant qualifies if, on the 30 development books, (i) its total-delay reduction against every comparator is at least 10% with Holm-adjusted Wilcoxon p < 0.05 and (ii) its mean worst-client delay is no more than 5% above that of every comparator. Among qualifying variants choose the larger total-delay reduction against the strongest comparator. If none qualifies, the next route is a destruction move that targets the buildings of the client with the largest violation.",
+ "amendment_2026-10-31_before_results": "The comparators of the selection rule are fifo, grouped_edd, atc, sa, ga and ig (and CP-SAT in the confirmation run). The efficiency-only scheduler is the ablation without the client term and is reported as such, not held to the 10% rule.",
+ "confirmation": "Chosen variant scored once on 30 order books built from the 28 fresh campuses frozen in s13_fresh_split.json (instance seeds 1300+p for p = 0..9 at the three utilization levels), against the full comparator set including CP-SAT 60 s with warm start"
+}

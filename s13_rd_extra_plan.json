@@ -1,0 +1,21 @@
+{
+ "frozen": "2026-10-31, before any run of these analyses; the scheduler and its parameters are unchanged",
+ "global_sensitivity": {
+  "design": "Latin hypercube, 40 points, seed 4040, each point scored on fresh order books 1300+p for p = 0..3 with practice (grouped EDD), simulated annealing (seed 0) and the proposed scheduler (seed 0)",
+  "ranges": {
+   "processing_time_multiplier_each_type_and_step": [0.7, 1.3],
+   "changeover_days": [0.0, 2.0],
+   "module_rating_mw": [2.0, 4.0],
+   "factory_window_days": [180, 300],
+   "utilization": [0.80, 1.00]
+  },
+  "summary": "share of points where the reduction against simulated annealing is at least 10%; share where it is positive; the same against practice; Spearman rank correlation of each parameter with the reduction against simulated annealing",
+  "reporting": "headline parameters are not changed after the run; regions below 10% are reported as the operating envelope"
+ },
+ "date_slip": {
+  "design": "plans made on the projected dates of fresh order books 1300+p for p = 0..9 at 90% utilization (practice, simulated annealing, iterated greedy, proposed; seed 0); each plan's shipment dates replayed against 100 realized-date draws per book (seed 5050)",
+  "slip_model": "for buildings with projected dates only: a campus-level shift drawn uniformly from -90 to +180 days plus a building-level jitter drawn uniformly from -30 to +30 days; buildings with observed dates keep their dates",
+  "summary": "expected total delay and expected worst-off client delay per method; reduction of the proposed scheduler; wins per book; Wilcoxon signed-rank test over the 10 books",
+  "reporting": "every outcome reported, including a loss of significance"
+ }
+}
